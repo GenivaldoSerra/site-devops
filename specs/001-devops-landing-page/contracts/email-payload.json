@@ -1,0 +1,31 @@
+{
+  "contract": "EmailJS Template Payload",
+  "description": "O objeto enviado ao serviço do EmailJS pelo método sendForm/send. Os nomes das propriedades devem bater exatamente com as chaves (variables) configuradas no template do EmailJS.",
+  "payload_schema": {
+    "type": "object",
+    "properties": {
+      "user_name": {
+        "type": "string",
+        "description": "Nome completo do lead de contato mapeado a partir do formulário."
+      },
+      "user_email": {
+        "type": "string",
+        "format": "email",
+        "description": "Endereço de e-mail de resposta para o lead."
+      },
+      "user_company": {
+        "type": "string",
+        "description": "Empresa do lead, caso fornecido."
+      },
+      "selected_services": {
+        "type": "string",
+        "description": "Serviços selecionados pelo usuário, convertidos em string (ex: 'Cloud AWS, CI/CD')."
+      },
+      "message": {
+        "type": "string",
+        "description": "A mensagem de contato preenchida."
+      }
+    },
+    "required": ["user_name", "user_email", "message"]
+  }
+}
